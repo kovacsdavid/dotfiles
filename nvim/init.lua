@@ -103,15 +103,26 @@ vim.o.shiftwidth = 4
 -- Setup lazy.nvim
 require("lazy").setup({
 	spec = {
+		--		{
+		--			"catppuccin/nvim",
+		--			name = "catppuccin",
+		--			priority = 1000,
+		--			config = function()
+		--				require("catppuccin").setup({
+		--					flavour = "mocha", -- latte, frappe, macchiato, mocha
+		--				})
+		--				vim.cmd.colorscheme("catppuccin")
+		--			end,
+		--		},
 		{
-			"catppuccin/nvim",
-			name = "catppuccin",
+			"ellisonleao/gruvbox.nvim",
 			priority = 1000,
 			config = function()
-				require("catppuccin").setup({
-					flavour = "mocha", -- latte, frappe, macchiato, mocha
+				require("gruvbox").setup({
+					overrides = {
+						Comment = { fg = "#ff79c6", italic = true },
+					},
 				})
-				vim.cmd.colorscheme("catppuccin")
 			end,
 		},
 		{
@@ -217,11 +228,23 @@ require("lazy").setup({
 			--     })
 			-- end
 		},
-		--    {
-		--      "folke/which-key.nvim",
-		--      event = "VeryLazy",
-		--      opts = {},
-		--    },
+		{
+			"folke/which-key.nvim",
+			event = "VeryLazy",
+			opts = {
+				spec = {
+					{ "<leader>b", group = "Buffers" },
+					{ "<leader>bd", group = "Delete buffers" },
+					{ "<leader>c", group = "Code" },
+					{ "<leader>d", group = "Diagnostics" },
+					{ "<leader>f", group = "Find" },
+					{ "<leader>q", group = "Sessions and quickfix" },
+					{ "<leader>s", group = "Settings" },
+					{ "<leader>x", group = "Trouble" },
+					{ "<leader>z", group = "Debug" },
+				},
+			},
+		},
 		{ "lewis6991/gitsigns.nvim" },
 		{
 			"folke/trouble.nvim",
@@ -413,12 +436,12 @@ require("lazy").setup({
 					-- optionally use on_attach to set keymaps when aerial has attached to a buffer
 					on_attach = function(bufnr)
 						-- Jump forwards/backwards with '{' and '}'
-						vim.keymap.set("n", "{", "<cmd>AerialPrev<CR>", { buffer = bufnr })
-						vim.keymap.set("n", "}", "<cmd>AerialNext<CR>", { buffer = bufnr })
+						vim.keymap.set("n", "{", "<cmd>AerialPrev<CR>", { buffer = bufnr, desc = "Previous symbol" })
+						vim.keymap.set("n", "}", "<cmd>AerialNext<CR>", { buffer = bufnr, desc = "Next symbol" })
 					end,
 				})
 				-- You probably also want to set a keymap to toggle aerial
-				vim.keymap.set("n", "<leader>a", "<cmd>AerialToggle!<CR>")
+				vim.keymap.set("n", "<leader>a", "<cmd>AerialToggle!<CR>", { desc = "Toggle symbol outline" })
 			end,
 		},
 		checker = { enabled = false },
@@ -564,64 +587,64 @@ vim.opt.splitbelow = true
 vim.opt.colorcolumn = "100"
 
 -- Use <Esc> to exit terminal mode
-vim.keymap.set("t", "<Esc>", "<C-\\><C-n>")
+vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 -- Map <A-j>, <A-k>, <A-h>, <A-l> to navigate between windows in any modes
-vim.keymap.set({ "t", "i" }, "<A-h>", "<C-\\><C-n><C-w>h")
-vim.keymap.set({ "t", "i" }, "<A-j>", "<C-\\><C-n><C-w>j")
-vim.keymap.set({ "t", "i" }, "<A-k>", "<C-\\><C-n><C-w>k")
-vim.keymap.set({ "t", "i" }, "<A-l>", "<C-\\><C-n><C-w>l")
-vim.keymap.set({ "n" }, "<A-h>", "<C-w>h")
-vim.keymap.set({ "n" }, "<A-j>", "<C-w>j")
-vim.keymap.set({ "n" }, "<A-k>", "<C-w>k")
-vim.keymap.set({ "n" }, "<A-l>", "<C-w>l")
+vim.keymap.set({ "t", "i" }, "<A-h>", "<C-\\><C-n><C-w>h", { desc = "Focus left window" })
+vim.keymap.set({ "t", "i" }, "<A-j>", "<C-\\><C-n><C-w>j", { desc = "Focus lower window" })
+vim.keymap.set({ "t", "i" }, "<A-k>", "<C-\\><C-n><C-w>k", { desc = "Focus upper window" })
+vim.keymap.set({ "t", "i" }, "<A-l>", "<C-\\><C-n><C-w>l", { desc = "Focus right window" })
+vim.keymap.set({ "n" }, "<A-h>", "<C-w>h", { desc = "Focus left window" })
+vim.keymap.set({ "n" }, "<A-j>", "<C-w>j", { desc = "Focus lower window" })
+vim.keymap.set({ "n" }, "<A-k>", "<C-w>k", { desc = "Focus upper window" })
+vim.keymap.set({ "n" }, "<A-l>", "<C-w>l", { desc = "Focus right window" })
 
 vim.keymap.set("n", "<C-n>", "<cmd>:noh<cr>", { desc = "Remove search highlight" })
 
 -- Disable arrow keys in normal mode
-vim.keymap.set("n", "<left>", '<cmd>echo "Use h to move!!"<CR>')
-vim.keymap.set("n", "<right>", '<cmd>echo "Use l to move!!"<CR>')
-vim.keymap.set("n", "<up>", '<cmd>echo "Use k to move!!"<CR>')
-vim.keymap.set("n", "<down>", '<cmd>echo "Use j to move!!"<CR>')
+vim.keymap.set("n", "<left>", '<cmd>echo "Use h to move!!"<CR>', { desc = "Use h to move left" })
+vim.keymap.set("n", "<right>", '<cmd>echo "Use l to move!!"<CR>', { desc = "Use l to move right" })
+vim.keymap.set("n", "<up>", '<cmd>echo "Use k to move!!"<CR>', { desc = "Use k to move up" })
+vim.keymap.set("n", "<down>", '<cmd>echo "Use j to move!!"<CR>', { desc = "Use j to move down" })
 
 -- Diagnostic keymap
-vim.keymap.set("n", "<leader>df", "<cmd>lua vim.diagnostic.open_float()<cr>", { desc = "[D]iagnostic [F]loat" })
-vim.keymap.set("n", "<leader>dn", "<cmd>lua vim.diagnostic.goto_next()<cr>", { desc = "[D]iagnostic [N]ext" })
-vim.keymap.set("n", "<leader>dp", "<cmd>lua vim.diagnostic.goto_prev()<cr>", { desc = "[D]iagnostic [P]revious" })
-vim.keymap.set("n", "<leader>dr", "<cmd>lua vim.diagnostic.reset()<cr>", { desc = "[D]iagnostic [R]eset" })
+vim.keymap.set("n", "<leader>df", "<cmd>lua vim.diagnostic.open_float()<cr>", { desc = "Show diagnostics" })
+vim.keymap.set("n", "<leader>dn", "<cmd>lua vim.diagnostic.goto_next()<cr>", { desc = "Next diagnostic" })
+vim.keymap.set("n", "<leader>dp", "<cmd>lua vim.diagnostic.goto_prev()<cr>", { desc = "Previous diagnostic" })
+vim.keymap.set("n", "<leader>dr", "<cmd>lua vim.diagnostic.reset()<cr>", { desc = "Clear diagnostics" })
 
 local builtin = require("telescope.builtin")
-vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope find files" })
-vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })
-vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Telescope buffers" })
-vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
+vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Find files" })
+vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Search file contents" })
+vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Find buffers" })
+vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Find help tags" })
+vim.keymap.set("n", "<leader>fs", builtin.lsp_workspace_symbols, { desc = "Find workspace symbols" })
+
+vim.keymap.set("n", "<leader>bl", "<cmd>buffers<cr>", { desc = "List buffers" })
+vim.keymap.set("n", "<leader>bn", "<cmd>bnext<cr>", { desc = "Next buffer" })
+vim.keymap.set("n", "<leader>bp", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
+vim.keymap.set("n", "<leader>bdo", "<cmd>%bd|e#<cr>", { desc = "Delete other buffers" })
+
+vim.keymap.set("n", "<leader>sb", "<cmd>set scb!<cr>", { desc = "Toggle scrollbind" })
+
+vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle, { desc = "Toggle undo tree" })
+
+vim.keymap.set("n", "<leader>g", "<cmd>Git<cr>", { desc = "Git status" })
+vim.keymap.set("n", "<A-1>", "<cmd>Ex<cr>", { desc = "Open file explorer" })
+vim.keymap.set("n", "<leader>w", "<cmd>w<cr>", { desc = "Save file" })
+
 vim.keymap.set(
 	"n",
-	"<leader>fs",
-	builtin.lsp_workspace_symbols,
-	{ desc = "Lists LSP document symbols in the current buffer" }
+	"<leader>m",
+	"<cmd>set tabstop=2<cr><bar><cmd>set shiftwidth=2<CR>",
+	{ desc = "Set two-space indentation" }
 )
+vim.keymap.set("n", "<C-a>", "ggVG", { desc = "Select all" })
 
-vim.keymap.set("n", "<leader>bl", "<cmd>buffers<cr>", { desc = "[B]uffer [L]ist" })
-vim.keymap.set("n", "<leader>bn", "<cmd>bnext<cr>", { desc = "[B]uffer [N]ext" })
-vim.keymap.set("n", "<leader>bp", "<cmd>bprevious<cr>", { desc = "[B]uffer [P]revious" })
-vim.keymap.set("n", "<leader>bdo", "<cmd>%bd|e#<cr>", { desc = "[B]uffer [D]elete [O]thers" })
+vim.keymap.set("n", "<F2>", vim.lsp.buf.rename, { desc = "Rename symbol" })
 
-vim.keymap.set("n", "<leader>sb", "<cmd>set scb!<cr>", { desc = "Toggle [S]croll[b]ind" })
-
-vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle, { desc = "[U]ndotreeToggle" })
-
-vim.keymap.set("n", "<leader>g", "<cmd>Git<cr>", { desc = "[G]it" })
-vim.keymap.set("n", "<A-1>", "<cmd>Ex<cr>")
-vim.keymap.set("n", "<leader>w", "<cmd>w<cr>")
-
-vim.keymap.set("n", "<leader>m", "<cmd>set tabstop=2<cr><bar><cmd>set shiftwidth=2<CR>")
-vim.keymap.set("n", "<C-a>", "ggVG")
-
-vim.keymap.set("n", "<F2>", vim.lsp.buf.rename)
-
-vim.keymap.set("n", "<leader>qn", "<cmd>cn<cr>", { desc = "[Q]uickFix [N]ext" })
-vim.keymap.set("n", "<leader>qp", "<cmd>cp<cr>", { desc = "[Q]uickFix [P]revious" })
+vim.keymap.set("n", "<leader>qn", "<cmd>cn<cr>", { desc = "Next quickfix item" })
+vim.keymap.set("n", "<leader>qp", "<cmd>cp<cr>", { desc = "Previous quickfix item" })
 
 local dap = require("dap")
 dap.adapters["rust-gdb"] = {
@@ -669,45 +692,45 @@ dap.configurations.rust = {
 
 vim.keymap.set("n", "<F5>", function()
 	require("dap").continue()
-end)
+end, { desc = "Start or continue debugging" })
 vim.keymap.set("n", "<F6>", function()
 	require("dap").step_over()
-end)
+end, { desc = "Step over" })
 vim.keymap.set("n", "<F7>", function()
 	require("dap").step_into()
-end)
+end, { desc = "Step into" })
 vim.keymap.set("n", "<F8", function()
 	require("dap").step_out()
-end)
+end, { desc = "Step out" })
 vim.keymap.set("n", "<Leader>zb", function()
 	require("dap").toggle_breakpoint()
-end)
+end, { desc = "Toggle breakpoint" })
 vim.keymap.set("n", "<Leader>zB", function()
 	require("dap").set_breakpoint()
-end)
+end, { desc = "Set breakpoint" })
 vim.keymap.set("n", "<Leader>zp", function()
 	require("dap").set_breakpoint(nil, nil, vim.fn.input("Log point message: "))
-end)
+end, { desc = "Set logpoint" })
 vim.keymap.set("n", "<Leader>zr", function()
 	require("dap").repl.open()
-end)
+end, { desc = "Open debug REPL" })
 vim.keymap.set("n", "<Leader>zl", function()
 	require("dap").run_last()
-end)
+end, { desc = "Run last debug session" })
 vim.keymap.set({ "n", "v" }, "<Leader>zh", function()
 	require("dap.ui.widgets").hover()
-end)
+end, { desc = "Inspect expression" })
 vim.keymap.set({ "n", "v" }, "<Leader>zp", function()
 	require("dap.ui.widgets").preview()
-end)
+end, { desc = "Preview expression" })
 vim.keymap.set("n", "<Leader>zf", function()
 	local widgets = require("dap.ui.widgets")
 	widgets.centered_float(widgets.frames)
-end)
+end, { desc = "Show stack frames" })
 vim.keymap.set("n", "<Leader>zs", function()
 	local widgets = require("dap.ui.widgets")
 	widgets.centered_float(widgets.scopes)
-end)
+end, { desc = "Show scopes" })
 
 require("dapui").setup()
 
@@ -738,9 +761,19 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- src: https://github.com/neovide/neovide/discussions/2301#discussioncomment-8223203
 if vim.g.neovide then
-	vim.keymap.set({ "n", "v" }, "<C-+>", ":lua vim.g.neovide_scale_factor = vim.g.neovide_scale_factor + 0.1<CR>")
-	vim.keymap.set({ "n", "v" }, "<C-->", ":lua vim.g.neovide_scale_factor = vim.g.neovide_scale_factor - 0.1<CR>")
-	vim.keymap.set({ "n", "v" }, "<C-0>", ":lua vim.g.neovide_scale_factor = 1<CR>")
+	vim.keymap.set(
+		{ "n", "v" },
+		"<C-+>",
+		":lua vim.g.neovide_scale_factor = vim.g.neovide_scale_factor + 0.1<CR>",
+		{ desc = "Increase font scale" }
+	)
+	vim.keymap.set(
+		{ "n", "v" },
+		"<C-->",
+		":lua vim.g.neovide_scale_factor = vim.g.neovide_scale_factor - 0.1<CR>",
+		{ desc = "Decrease font scale" }
+	)
+	vim.keymap.set({ "n", "v" }, "<C-0>", ":lua vim.g.neovide_scale_factor = 1<CR>", { desc = "Reset font scale" })
 end
 
 vim.api.nvim_create_user_command("Scratch", function(opts)
@@ -758,30 +791,30 @@ vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
 vim.o.foldenable = true
 
-vim.keymap.set("x", "p", "P")
+vim.keymap.set("x", "p", "P", { desc = "Paste without replacing register" })
 
 -- load the session for the current directory
 vim.keymap.set("n", "<leader>qs", function()
 	require("persistence").load()
-end)
+end, { desc = "Restore current directory session" })
 
 -- select a session to load
 vim.keymap.set("n", "<leader>qS", function()
 	require("persistence").select()
-end)
+end, { desc = "Select session" })
 
 -- load the last session
 vim.keymap.set("n", "<leader>ql", function()
 	require("persistence").load({ last = true })
-end)
+end, { desc = "Restore last session" })
 
 -- stop Persistence => session won't be saved on exit
 vim.keymap.set("n", "<leader>qd", function()
 	require("persistence").stop()
-end)
+end, { desc = "Disable session saving" })
 
 -- code action shortcut for easier imports
-vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action)
+vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action" })
 
 -- fix nvim loses track of coloring in large files
 vim.api.nvim_create_autocmd("Syntax", {
@@ -796,3 +829,6 @@ vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI", "TextChangedP" }, {
 		vim.cmd("syntax sync fromstart")
 	end,
 })
+
+vim.o.background = "dark" -- or "light" for light mode
+vim.cmd([[colorscheme gruvbox]])
