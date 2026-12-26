@@ -125,6 +125,7 @@ require("lazy").setup({
 				})
 			end,
 		},
+		{ "akinsho/bufferline.nvim", version = "*", dependencies = "nvim-tree/nvim-web-devicons" },
 		{
 			"windwp/nvim-autopairs",
 			opts = {},
@@ -624,6 +625,7 @@ vim.keymap.set("n", "<leader>bl", "<cmd>buffers<cr>", { desc = "List buffers" })
 vim.keymap.set("n", "<leader>bn", "<cmd>bnext<cr>", { desc = "Next buffer" })
 vim.keymap.set("n", "<leader>bp", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
 vim.keymap.set("n", "<leader>bdo", "<cmd>%bd|e#<cr>", { desc = "Delete other buffers" })
+vim.keymap.set("n", "<leader>bdc", "<cmd>bd<cr>", { desc = "Delete other buffers" })
 
 vim.keymap.set("n", "<leader>sb", "<cmd>set scb!<cr>", { desc = "Toggle scrollbind" })
 
@@ -832,3 +834,6 @@ vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI", "TextChangedP" }, {
 
 vim.o.background = "dark" -- or "light" for light mode
 vim.cmd([[colorscheme gruvbox]])
+
+vim.opt.termguicolors = true
+require("bufferline").setup({})
