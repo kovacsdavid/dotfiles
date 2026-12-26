@@ -509,6 +509,52 @@ require("gitsigns").setup({
 	},
 })
 
+-- vim.lsp.config("eslint", {
+--	cmd = { "vscode-eslint-language-server", "--stdio" },
+--	filetypes = {
+--		"javascript",
+--		"javascriptreact",
+--		"javascript.jsx",
+--		"typescript",
+--		"typescriptreact",
+--		"typescript.tsx",
+--		"vue",
+--		"svelte",
+--		"astro",
+--	},
+--	root_markers = {
+--		"eslint.config.js",
+--		"eslint.config.mjs",
+--		"eslint.config.cjs",
+--		"eslint.config.ts",
+--		"eslint.config.mts",
+--		"eslint.config.cts",
+--		".eslintrc",
+--		".eslintrc.js",
+--		".eslintrc.cjs",
+--		".eslintrc.json",
+--		".eslintrc.yaml",
+--		".eslintrc.yml",
+--		"package.json",
+--		".git",
+--	},
+--	before_init = function(_, config)
+--		local root_dir = config.root_dir
+--		if not root_dir then
+--			return
+--		end
+--
+--		config.settings = config.settings or {}
+--		config.settings.workspaceFolder = {
+--			uri = vim.uri_from_fname(root_dir),
+--			name = vim.fn.fnamemodify(root_dir, ":t"),
+--		}
+--	end,
+--	settings = {
+--		workingDirectory = { mode = "auto" },
+--	},
+--})
+
 vim.lsp.config("rust_analyzer", {
 	filetypes = { "rust" },
 	cmd = { "rust-analyzer" },
