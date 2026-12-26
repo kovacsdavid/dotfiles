@@ -386,7 +386,17 @@ require("lazy").setup({
 						lua = { "stylua" },
 						python = { "isort", "black" },
 						rust = { "rustfmt" },
-						javascript = { "prettierd", "prettier", stop_after_first = true },
+						javascript = { "prettier" },
+						javascriptreact = { "prettier" },
+						typescript = { "prettier" },
+						typescriptreact = { "prettier" },
+						json = { "prettier" },
+						jsonc = { "prettier" },
+						css = { "prettier" },
+						scss = { "prettier" },
+						html = { "prettier" },
+						yaml = { "prettier" },
+						markdown = { "prettier" },
 					},
 					format_on_save = {
 						-- These options will be passed to conform.format()
@@ -625,7 +635,7 @@ vim.keymap.set("n", "<leader>bl", "<cmd>buffers<cr>", { desc = "List buffers" })
 vim.keymap.set("n", "<leader>bn", "<cmd>bnext<cr>", { desc = "Next buffer" })
 vim.keymap.set("n", "<leader>bp", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
 vim.keymap.set("n", "<leader>bdo", "<cmd>%bd|e#<cr>", { desc = "Delete other buffers" })
-vim.keymap.set("n", "<leader>bdc", "<cmd>bd<cr>", { desc = "Delete other buffers" })
+vim.keymap.set("n", "<leader>bdc", "<cmd>bd<cr>", { desc = "Delete current buffer" })
 
 vim.keymap.set("n", "<leader>sb", "<cmd>set scb!<cr>", { desc = "Toggle scrollbind" })
 
